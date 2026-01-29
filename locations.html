@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#FDFBF7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Vanguard Education</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanguard: {
+                            green: '#064e3b',
+                            lightGreen: '#d1fae5',
+                            cream: '#FDFBF7',
+                            sand: '#fef3c7',
+                            gold: '#d97706',
+                            text: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .floating-nav {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        /* Hover Zoom */
+        .img-zoom-container { overflow: hidden; }
+        .img-zoom { transition: transform 1.5s ease; }
+        .group:hover .img-zoom { transform: scale(1.05); }
+
+        .note-rotate { transform: rotate(-6deg); }
+    </style>
+</head>
+<body class="text-vanguard-text antialiased selection:bg-vanguard-green selection:text-white">
+
+    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="floating-nav rounded-full px-6 py-3 flex items-center gap-8 border border-stone-200/50">
+            <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-bold text-vanguard-green tracking-tight">
+                <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="index.html" class="text-vanguard-green font-semibold">Home</a>
+                <a href="journal.html" class="text-vanguard-green font-semibold">Journal</a>
+                <a href="programs.html" class="hover:text-vanguard-green transition">Programs</a>
+                <a href="locations.html" class="text-vanguard-green font-semibold">Locations</a>
+                <a href="guidance.html" class="hover:text-vanguard-green transition">Mentorship</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="connect.html" class="bg-vanguard-green text-white px-5 py-2 rounded-full text-xs font-semibold tracking-wide hover:bg-emerald-900 transition">Apply Now</a>
+            </div>
+        </nav>
+    </div>
+
+    <header class="pt-40 pb-20 px-4 max-w-7xl mx-auto reveal active">
+        <div class="relative">
+            <span class="absolute -top-10 -left-10 font-script text-4xl text-vanguard-gold opacity-60 note-rotate">The World awaits...</span>
+            <h1 class="font-serif text-6xl md:text-8xl text-vanguard-green leading-none mb-8">
+                Borders are <br>
+                <span class="italic font-light text-stone-400 ml-12">Imaginary.</span>
+            </h1>
+            <p class="text-xl text-stone-600 max-w-2xl font-light leading-relaxed border-l-2 border-vanguard-gold pl-6 ml-2">
+                We believe education has no geography. From the historic spires of Oxford to the tech hubs of California, we guide you to where your potential finds its home.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-12 px-4 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            
+            <div class="md:col-span-8 relative group cursor-pointer img-zoom-container rounded-[2rem] shadow-2xl reveal active delay-200" onclick="scrollToDetails('usa')">
+                <div class="h-[600px] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4a0e62e6e9?q=80&w=2000" class="w-full h-full object-cover img-zoom">
+                </div>
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition duration-500"></div>
+                <div class="absolute bottom-10 left-10 text-white">
+                    <p class="font-bold text-xs tracking-[0.3em] uppercase mb-2">The Innovation Hub</p>
+                    <h2 class="font-serif text-5xl md:text-6xl">United States</h2>
+                </div>
+                <div class="absolute -top-6 -right-6 bg-yellow-100 p-4 shadow-lg transform rotate-3 rounded-lg max-w-[200px] hidden md:block z-10">
+                    <p class="font-script text-xl text-stone-800">"Home to 8 of the top 10 universities globally!"</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-8">
+                <div class="relative group cursor-pointer img-zoom-container rounded-[2rem] shadow-xl reveal active delay-300" onclick="scrollToDetails('uk')">
+                    <div class="h-[350px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    </div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h2 class="font-serif text-3xl">United Kingdom</h2>
+                        <p class="text-xs font-medium opacity-80 mt-1">1 Year Masters • Heritage</p>
+                    </div>
+                </div>
+
+                <div class="relative group cursor-pointer img-zoom-container rounded-[2rem] shadow-xl reveal active delay-400" onclick="scrollToDetails('aus')">
+                    <div class="h-[220px] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523482580638-f14cd2746028?q=80&w=800" class="w-full h-full object-cover img-zoom">
+                    </div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h2 class="font-serif text-3xl">Australia</h2>
+                        <p class="text-xs font-medium opacity-80 mt-1">Quality of Life • Research</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="usa" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-16 items-center">
+            
+            <div class="space-y-8 reveal active">
+                <span class="text-vanguard-green font-bold text-xs uppercase tracking-[0.2em] border-b border-vanguard-green pb-1">Field Notes: USA</span>
+                <h2 class="font-serif text-5xl text-vanguard-text leading-tight">
+                    Where Ambition Meets <br> <span class="italic text-vanguard-gold">Opportunity.</span>
+                </h2>
+                <p class="text-stone-600 leading-relaxed font-light text-lg">
+                    The American education system is designed for the bold. It offers flexible curriculums (Major/Minor system) allowing you to combine Engineering with Arts, or Business with Psychology.
+                </p>
+                
+                <div class="grid grid-cols-2 gap-8 border-t border-stone-100 pt-8">
+                    <div>
+                        <p class="font-serif text-3xl text-vanguard-green">3 Years</p>
+                        <p class="text-xs text-stone-400 uppercase tracking-wider mt-1">Work Permit (STEM)</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-3xl text-vanguard-green">$60k</p>
+                        <p class="text-xs text-stone-400 uppercase tracking-wider mt-1">Avg Starting Salary</p>
+                    </div>
+                </div>
+
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-bold text-vanguard-green hover:underline decoration-vanguard-gold underline-offset-4 mt-4">
+                    Read Full Guide <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="relative reveal active delay-200">
+                <div class="absolute top-10 left-10 w-full h-full bg-vanguard-sand rounded-full -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1525610553991-2bede1a236e2?q=80&w=1000" class="rounded-t-full rounded-b-[10rem] w-full h-[600px] object-cover shadow-2xl relative z-10">
+                
+                <div class="absolute bottom-20 -left-10 bg-white p-6 rounded-xl shadow-xl max-w-xs z-20 hidden md:block">
+                    <p class="font-script text-2xl text-vanguard-gold mb-2">Editor's Pick</p>
+                    <p class="text-sm text-stone-600 font-serif">"Boston is basically the world's biggest campus. Harvard, MIT, BU, and Northeastern all in one city."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-vanguard-green text-vanguard-cream relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-900 rounded-full blur-[120px] opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12 items-end mb-16">
+                <div class="md:w-1/2">
+                    <span class="text-vanguard-gold font-bold text-xs uppercase tracking-[0.2em] mb-4 block">New Frontiers</span>
+                    <h2 class="font-serif text-5xl md:text-6xl leading-tight">The European <br> Renaissance.</h2>
+                </div>
+                <div class="md:w-1/2">
+                    <p class="text-emerald-200/80 font-light text-lg leading-relaxed">
+                        Beyond the Anglosphere lies a world of precision engineering and tuition-free education. Germany and the Netherlands are becoming the new hubs for technical innovation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="group cursor-pointer">
+                    <div class="relative h-[400px] overflow-hidden rounded-[2rem] mb-6 img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=1000" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition duration-500"></div>
+                        <div class="absolute top-6 left-6">
+                            <span class="bg-vanguard-gold text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Free Tuition</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-3xl text-white mb-2">Germany</h3>
+                    <p class="text-sm text-emerald-200">The engine of Europe. Ideal for Engineering & Auto-tech.</p>
+                </div>
+
+                <div class="group cursor-pointer md:mt-16">
+                    <div class="relative h-[400px] overflow-hidden rounded-[2rem] mb-6 img-zoom-container">
+                        <img src="https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?q=80&w=1000" class="img-zoom w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition duration-500"></div>
+                        <div class="absolute top-6 left-6">
+                            <span class="bg-white text-vanguard-green text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">English Taught</span>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-3xl text-white mb-2">Netherlands</h3>
+                    <p class="text-sm text-emerald-200">Innovative, open, and home to global commerce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl text-vanguard-green mb-4">The Visa Atlas</h2>
+                <p class="text-stone-500 font-light">A comparative study of entry requirements.</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs font-bold text-stone-400 uppercase tracking-wider border-b border-stone-300">
+                            <th class="py-4 pl-4">Destination</th>
+                            <th class="py-4">Work Rights (Post-Study)</th>
+                            <th class="py-4">Avg. Cost (Yearly)</th>
+                            <th class="py-4">Visa Type</th>
+                            <th class="py-4 pr-4">Difficulty</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-stone-700 font-medium">
+                        <tr class="group hover:bg-stone-50 transition duration-300">
+                            <td class="py-6 pl-4 font-serif text-xl text-vanguard-green group-hover:translate-x-2 transition">🇺🇸 USA</td>
+                            <td class="py-6">1 - 3 Years (STEM)</td>
+                            <td class="py-6">$25,000 - $50,000</td>
+                            <td class="py-6"><span class="bg-blue-50 text-blue-800 px-2 py-1 rounded text-xs border border-blue-100">F1 Visa</span></td>
+                            <td class="py-6 pr-4"><span class="text-red-500 text-xs font-bold">HIGH (Interview)</span></td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50 transition duration-300 border-t border-stone-200">
+                            <td class="py-6 pl-4 font-serif text-xl text-vanguard-green group-hover:translate-x-2 transition">🇬🇧 UK</td>
+                            <td class="py-6">2 Years (Graduate Route)</td>
+                            <td class="py-6">£13,000 - £22,000</td>
+                            <td class="py-6"><span class="bg-emerald-50 text-emerald-800 px-2 py-1 rounded text-xs border border-emerald-100">Tier 4</span></td>
+                            <td class="py-6 pr-4"><span class="text-emerald-600 text-xs font-bold">MODERATE</span></td>
+                        </tr>
+                        <tr class="group hover:bg-stone-50 transition duration-300 border-t border-stone-200">
+                            <td class="py-6 pl-4 font-serif text-xl text-vanguard-green group-hover:translate-x-2 transition">🇨🇦 Canada</td>
+                            <td class="py-6">Up to 3 Years (PGWP)</td>
+                            <td class="py-6">CAD 18,000 - 30,000</td>
+                            <td class="py-6"><span class="bg-red-50 text-red-800 px-2 py-1 rounded text-xs border border-red-100">Study Permit</span></td>
+                            <td class="py-6 pr-4"><span class="text-orange-500 text-xs font-bold">DOC HEAVY</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-vanguard-sand/30">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="bg-white p-12 rounded-[2rem] shadow-xl border border-stone-100 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-vanguard-green via-vanguard-gold to-vanguard-green"></div>
+                
+                <h3 class="font-serif text-3xl text-vanguard-green mb-8 text-center">The Investment Ledger</h3>
+                
+                <div class="grid md:grid-cols-3 gap-12 text-center divide-x divide-stone-100">
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-widest text-stone-400">Tuition (Avg)</p>
+                        <p class="font-serif text-4xl text-vanguard-text">$32,000</p>
+                        <p class="text-xs text-stone-500 italic">Per Annum</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-widest text-stone-400">Living (Avg)</p>
+                        <p class="font-serif text-4xl text-vanguard-text">$1,200</p>
+                        <p class="text-xs text-stone-500 italic">Per Month</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-widest text-stone-400">ROI (Year 1)</p>
+                        <p class="font-serif text-4xl text-vanguard-gold">110%</p>
+                        <p class="text-xs text-stone-500 italic">Salary vs. Cost</p>
+                    </div>
+                </div>
+                
+                <p class="text-center text-xs text-stone-400 mt-10 uppercase tracking-widest">Global Averages • Subject to Location</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-serif text-4xl text-vanguard-green mb-12">Curated City Guides</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="group relative rounded-full aspect-square overflow-hidden cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <h3 class="font-serif text-2xl text-white">London</h3>
+                    </div>
+                </div>
+                <div class="group relative rounded-full aspect-square overflow-hidden cursor-pointer shadow-lg mt-12">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4a0e62e6e9?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <h3 class="font-serif text-2xl text-white">New York</h3>
+                    </div>
+                </div>
+                <div class="group relative rounded-full aspect-square overflow-hidden cursor-pointer shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <h3 class="font-serif text-2xl text-white">Toronto</h3>
+                    </div>
+                </div>
+                <div class="group relative rounded-full aspect-square overflow-hidden cursor-pointer shadow-lg mt-12">
+                    <img src="https://images.unsplash.com/photo-1512470876302-972faa2aa9a4?q=80&w=600" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <h3 class="font-serif text-2xl text-white">Berlin</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-vanguard-cream border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="font-serif text-3xl text-vanguard-green mb-8">Strategic Timeline</h2>
+            <div class="overflow-x-auto no-scrollbar">
+                <div class="flex gap-8 min-w-max pb-8">
+                    <div class="w-64 bg-white p-6 rounded-2xl border border-stone-100 relative">
+                        <div class="absolute -top-3 left-6 bg-vanguard-gold text-white text-[10px] font-bold px-2 py-1 rounded">START</div>
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">12 Months Prior</h4>
+                        <p class="text-sm text-stone-500">Research universities and take standardized tests (GRE/GMAT).</p>
+                    </div>
+                    <div class="w-64 bg-white p-6 rounded-2xl border border-stone-100">
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">9 Months Prior</h4>
+                        <p class="text-sm text-stone-500">Draft SOPs, secure LORs, and submit primary applications.</p>
+                    </div>
+                    <div class="w-64 bg-white p-6 rounded-2xl border border-stone-100">
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">6 Months Prior</h4>
+                        <p class="text-sm text-stone-500">Receive offer letters and apply for scholarships.</p>
+                    </div>
+                    <div class="w-64 bg-white p-6 rounded-2xl border border-stone-100">
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">3 Months Prior</h4>
+                        <p class="text-sm text-stone-500">Begin visa filing process and financial proofing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-vanguard-green text-vanguard-cream py-20 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-md">
+                    <h2 class="font-serif text-4xl mb-6">Vanguard.</h2>
+                    <p class="text-emerald-100/60 font-light leading-relaxed">
+                        We are an elite education consultancy dedicated to placing students in the world's top-ranking institutions. Integrity, Transparency, and Excellence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Explore</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Ivy League</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Russell Group</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Medical Schools</a>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Company</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Our Story</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Careers</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-emerald-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-100/40">
+                <p>&copy; 2026 Vanguard Education. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Scroll Logic
+        function scrollToDetails(id) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // 2. Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

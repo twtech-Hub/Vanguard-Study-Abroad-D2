@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#FDFBF7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Programs | Vanguard Education</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanguard: {
+                            green: '#064e3b',
+                            lightGreen: '#d1fae5',
+                            cream: '#FDFBF7',
+                            sand: '#fef3c7',
+                            gold: '#d97706',
+                            text: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .floating-nav {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        /* Filter Button Active State */
+        .filter-btn.active {
+            color: #064e3b;
+            border-bottom: 2px solid #d97706;
+        }
+        /* Card Hover Lift */
+        .program-card { transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease; }
+        .program-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px -5px rgba(6, 78, 59, 0.1); }
+        
+        /* Drawer Animation */
+        .drawer { transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1); }
+        .drawer-open { transform: translateX(0); }
+        .drawer-closed { transform: translateX(100%); }
+
+        /* Smooth Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-vanguard-text antialiased selection:bg-vanguard-green selection:text-white">
+
+    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="floating-nav rounded-full px-6 py-3 flex items-center gap-8 border border-stone-200">
+            <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-bold text-vanguard-green tracking-tight">
+                <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="index.html" class="text-vanguard-green font-semibold">Home</a>
+                <a href="journal.html" class="text-vanguard-green font-semibold">Journal</a>
+                <a href="programs.html" class="text-vanguard-green font-semibold">Programs</a>
+                <a href="locations.html" class="hover:text-vanguard-green transition">Locations</a>
+                <a href="guidance.html" class="hover:text-vanguard-green transition">Mentorship</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="connect.html" class="bg-vanguard-green text-white px-5 py-2 rounded-full text-xs font-semibold tracking-wide hover:bg-emerald-900 transition shadow-lg shadow-emerald-900/10">Apply Now</a>
+            </div>
+        </nav>
+    </div>
+
+    <header class="pt-40 pb-16 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end gap-8 border-b border-stone-200 pb-8 reveal active">
+            <div class="space-y-4">
+                <p class="text-vanguard-gold font-bold text-xs uppercase tracking-[0.2em]">Academic Curator</p>
+                <h1 class="font-serif text-5xl md:text-6xl text-vanguard-green leading-tight">
+                    Find Your <br><span class="italic font-light text-stone-400">Masterpiece.</span>
+                </h1>
+            </div>
+            
+            <div class="w-full md:w-1/3 relative">
+                <input type="text" id="searchInput" placeholder="Search by degree (e.g. Neuroscience)..." 
+                    class="w-full bg-white border border-stone-200 rounded-full py-4 pl-6 pr-12 text-stone-600 focus:outline-none focus:border-vanguard-green focus:ring-1 focus:ring-vanguard-green shadow-sm transition font-serif italic">
+                <button class="absolute right-4 top-4 text-stone-400 hover:text-vanguard-gold transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+
+        <div class="flex gap-8 mt-8 overflow-x-auto no-scrollbar text-sm font-medium text-stone-500 reveal active delay-200">
+            <button onclick="filterPrograms('all', this)" class="filter-btn active pb-2 hover:text-vanguard-green whitespace-nowrap">All Disciplines</button>
+            <button onclick="filterPrograms('Business', this)" class="filter-btn pb-2 hover:text-vanguard-green whitespace-nowrap">Business & Econ</button>
+            <button onclick="filterPrograms('Tech', this)" class="filter-btn pb-2 hover:text-vanguard-green whitespace-nowrap">Tech & AI</button>
+            <button onclick="filterPrograms('Health', this)" class="filter-btn pb-2 hover:text-vanguard-green whitespace-nowrap">Health Sciences</button>
+            <button onclick="filterPrograms('Arts', this)" class="filter-btn pb-2 hover:text-vanguard-green whitespace-nowrap">Arts & Humanities</button>
+        </div>
+    </header>
+
+    <section class="pb-24 px-4 max-w-7xl mx-auto">
+        <div id="programGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal active delay-300">
+            
+            <div class="program-card bg-white p-8 rounded-[2rem] border border-stone-100 relative group cursor-pointer" onclick="openDrawer('mba-harvard')">
+                <div class="absolute top-8 right-8 text-stone-300 group-hover:text-vanguard-gold transition duration-500">
+                    <i class="fa-solid fa-bookmark text-xl"></i>
+                </div>
+                <span class="inline-block bg-vanguard-sand text-vanguard-green text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6">Business</span>
+                <h3 class="font-serif text-2xl text-vanguard-green leading-snug mb-2 group-hover:underline decoration-vanguard-gold decoration-1 underline-offset-4">Master of Business Administration</h3>
+                <p class="text-sm font-medium text-stone-500 mb-6 font-serif italic">Harvard University, USA</p>
+                <div class="flex gap-4 text-xs text-stone-400 border-t border-stone-100 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 2 Years</span>
+                    <span><i class="fa-solid fa-coins mr-1"></i> $146k Total</span>
+                </div>
+            </div>
+
+            <div class="program-card bg-white p-8 rounded-[2rem] border border-stone-100 relative group cursor-pointer" onclick="openDrawer('msc-imp')">
+                <div class="absolute top-8 right-8 text-stone-300 group-hover:text-vanguard-gold transition duration-500">
+                    <i class="fa-solid fa-bookmark text-xl"></i>
+                </div>
+                <span class="inline-block bg-vanguard-lightGreen text-vanguard-green text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6">Tech</span>
+                <h3 class="font-serif text-2xl text-vanguard-green leading-snug mb-2 group-hover:underline decoration-vanguard-gold decoration-1 underline-offset-4">MSc Artificial Intelligence</h3>
+                <p class="text-sm font-medium text-stone-500 mb-6 font-serif italic">Imperial College London, UK</p>
+                <div class="flex gap-4 text-xs text-stone-400 border-t border-stone-100 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 1 Year</span>
+                    <span><i class="fa-solid fa-coins mr-1"></i> £42k Total</span>
+                </div>
+            </div>
+
+            <div class="program-card bg-vanguard-green p-8 rounded-[2rem] border border-vanguard-green relative group cursor-pointer transform md:translate-y-8" onclick="openDrawer('ma-rca')">
+                <div class="absolute top-8 right-8 text-emerald-400 group-hover:text-white transition duration-500">
+                    <i class="fa-solid fa-star text-xl"></i>
+                </div>
+                <span class="inline-block bg-white/10 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6 border border-white/20">Featured Art</span>
+                <h3 class="font-serif text-2xl text-white leading-snug mb-2">MA Service Design</h3>
+                <p class="text-sm font-medium text-emerald-200 mb-6 font-serif italic">Royal College of Art, UK</p>
+                <div class="flex gap-4 text-xs text-emerald-300 border-t border-white/20 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 15 Months</span>
+                    <span><i class="fa-solid fa-trophy mr-1"></i> #1 Art School</span>
+                </div>
+            </div>
+
+            <div class="program-card bg-white p-8 rounded-[2rem] border border-stone-100 relative group cursor-pointer" onclick="openDrawer('mph-jh')">
+                <div class="absolute top-8 right-8 text-stone-300 group-hover:text-vanguard-gold transition duration-500">
+                    <i class="fa-solid fa-bookmark text-xl"></i>
+                </div>
+                <span class="inline-block bg-blue-50 text-blue-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6">Health</span>
+                <h3 class="font-serif text-2xl text-vanguard-green leading-snug mb-2 group-hover:underline decoration-vanguard-gold decoration-1 underline-offset-4">Master of Public Health</h3>
+                <p class="text-sm font-medium text-stone-500 mb-6 font-serif italic">Johns Hopkins, USA</p>
+                <div class="flex gap-4 text-xs text-stone-400 border-t border-stone-100 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 11 Months</span>
+                    <span><i class="fa-solid fa-coins mr-1"></i> $98k Total</span>
+                </div>
+            </div>
+
+            <div class="program-card bg-white p-8 rounded-[2rem] border border-stone-100 relative group cursor-pointer" onclick="openDrawer('llm-mel')">
+                <div class="absolute top-8 right-8 text-stone-300 group-hover:text-vanguard-gold transition duration-500">
+                    <i class="fa-solid fa-bookmark text-xl"></i>
+                </div>
+                <span class="inline-block bg-vanguard-sand text-vanguard-green text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6">Law</span>
+                <h3 class="font-serif text-2xl text-vanguard-green leading-snug mb-2 group-hover:underline decoration-vanguard-gold decoration-1 underline-offset-4">Master of Laws (LLM)</h3>
+                <p class="text-sm font-medium text-stone-500 mb-6 font-serif italic">University of Melbourne, Aus</p>
+                <div class="flex gap-4 text-xs text-stone-400 border-t border-stone-100 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 1 Year</span>
+                    <span><i class="fa-solid fa-coins mr-1"></i> AUD 52k Total</span>
+                </div>
+            </div>
+
+             <div class="program-card bg-white p-8 rounded-[2rem] border border-stone-100 relative group cursor-pointer" onclick="openDrawer('msc-tum')">
+                <div class="absolute top-8 right-8 text-stone-300 group-hover:text-vanguard-gold transition duration-500">
+                    <i class="fa-solid fa-bookmark text-xl"></i>
+                </div>
+                <span class="inline-block bg-vanguard-lightGreen text-vanguard-green text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-6">Tech</span>
+                <h3 class="font-serif text-2xl text-vanguard-green leading-snug mb-2 group-hover:underline decoration-vanguard-gold decoration-1 underline-offset-4">MSc Informatics</h3>
+                <p class="text-sm font-medium text-stone-500 mb-6 font-serif italic">TUM, Germany</p>
+                <div class="flex gap-4 text-xs text-stone-400 border-t border-stone-100 pt-6">
+                    <span><i class="fa-regular fa-clock mr-1"></i> 2 Years</span>
+                    <span class="text-vanguard-green font-bold"><i class="fa-solid fa-check mr-1"></i> 0 Tuition</span>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-20 flex justify-center">
+            <button class="font-serif italic text-lg text-stone-500 hover:text-vanguard-green transition border-b border-stone-300 hover:border-vanguard-green pb-1">Load more programs...</button>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-t border-stone-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-1/2 reveal">
+                    <span class="text-vanguard-gold font-script text-3xl mb-4 block">The Curator's Edit</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-vanguard-green leading-tight mb-6">
+                        The Rise of FinTech: <br> London vs. New York
+                    </h2>
+                    <p class="text-stone-600 font-light text-lg leading-relaxed mb-8">
+                        The traditional MBA is evolving. We analyze specialized Master's programs in Financial Technology, where placement rates for international students have surged by 40% in the last admissions cycle.
+                    </p>
+                    <a href="#" class="inline-block bg-vanguard-text text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-vanguard-green transition">Read Analysis</a>
+                </div>
+                <div class="md:w-1/2 relative reveal delay-200">
+                    <div class="absolute -top-4 -right-4 w-full h-full border border-vanguard-gold rounded-[2rem]"></div>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000" class="rounded-[2rem] w-full h-[400px] object-cover grayscale hover:grayscale-0 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-vanguard-green text-vanguard-cream">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl mb-4">Return on Education</h2>
+                <p class="text-emerald-200/60 font-light">The tangible impact of a Vanguard-curated degree.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-emerald-800">
+                <div class="reveal delay-100">
+                    <p class="text-4xl md:text-5xl font-serif mb-2">$120k</p>
+                    <p class="text-xs uppercase tracking-widest text-emerald-300">Avg. Starting Salary</p>
+                </div>
+                <div class="reveal delay-200">
+                    <p class="text-4xl md:text-5xl font-serif mb-2">98%</p>
+                    <p class="text-xs uppercase tracking-widest text-emerald-300">Visa Success Rate</p>
+                </div>
+                <div class="reveal delay-300">
+                    <p class="text-4xl md:text-5xl font-serif mb-2">3mo</p>
+                    <p class="text-xs uppercase tracking-widest text-emerald-300">Avg. Time to Job</p>
+                </div>
+                <div class="reveal delay-400">
+                    <p class="text-4xl md:text-5xl font-serif mb-2">500+</p>
+                    <p class="text-xs uppercase tracking-widest text-emerald-300">Alumni Network</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-vanguard-cream border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-xs font-bold text-stone-400 uppercase tracking-[0.2em] mb-10">Graduates hired by</p>
+            <div class="flex flex-wrap justify-center gap-12 md:gap-20 items-center opacity-50 grayscale hover:grayscale-0 transition duration-500">
+                <i class="fa-brands fa-google text-4xl hover:text-blue-600 transition"></i>
+                <i class="fa-brands fa-amazon text-4xl hover:text-orange-500 transition"></i>
+                <i class="fa-brands fa-microsoft text-4xl hover:text-blue-400 transition"></i>
+                <i class="fa-brands fa-apple text-4xl hover:text-black transition"></i>
+                <span class="font-serif text-2xl font-bold">Goldman Sachs</span>
+                <span class="font-serif text-2xl font-bold">McKinsey</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="drawerOverlay" onclick="closeDrawer()" class="fixed inset-0 bg-stone-900/30 backdrop-blur-sm z-[60] hidden transition-opacity opacity-0"></div>
+    
+    <aside id="detailsDrawer" class="drawer drawer-closed fixed top-0 right-0 h-full w-full md:w-[600px] bg-[#FDFBF7] z-[70] shadow-2xl border-l border-stone-200 overflow-y-auto p-8 md:p-12">
+        <button onclick="closeDrawer()" class="absolute top-8 right-8 text-stone-400 hover:text-vanguard-green text-2xl transition">
+            <i class="fa-solid fa-times font-thin"></i>
+        </button>
+
+        <div id="drawerContent" class="mt-8">
+            <span class="text-vanguard-gold font-bold text-xs uppercase tracking-widest">Business</span>
+            <h2 class="font-serif text-4xl text-vanguard-green mt-4 mb-2">Master of Business Administration</h2>
+            <p class="text-lg text-stone-500 font-light italic mb-8">Harvard University, USA</p>
+
+            <div class="grid grid-cols-2 gap-6 mb-12">
+                <div class="p-6 bg-white rounded-2xl border border-stone-100">
+                    <p class="text-xs text-stone-400 uppercase font-bold mb-2">Tuition</p>
+                    <p class="text-2xl font-serif text-vanguard-green">$146,880</p>
+                </div>
+                <div class="p-6 bg-white rounded-2xl border border-stone-100">
+                    <p class="text-xs text-stone-400 uppercase font-bold mb-2">Avg Salary</p>
+                    <p class="text-2xl font-serif text-vanguard-green">$175,000</p>
+                </div>
+            </div>
+
+            <h3 class="font-serif text-xl text-vanguard-green mb-4">Curriculum Highlights</h3>
+            <ul class="space-y-3 text-stone-600 font-light mb-12">
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-vanguard-gold mt-1"></i> Leadership & Organizational Behavior</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-vanguard-gold mt-1"></i> Technology & Operations Management</li>
+                <li class="flex items-start gap-3"><i class="fa-solid fa-check text-vanguard-gold mt-1"></i> The Entrepreneurial Manager</li>
+            </ul>
+
+            <button class="w-full bg-vanguard-green text-white font-bold py-4 rounded-full hover:bg-emerald-900 transition mb-4 shadow-lg shadow-emerald-900/10">Start Application</button>
+            <button class="w-full border border-stone-300 text-stone-500 font-bold py-4 rounded-full hover:border-vanguard-green hover:text-vanguard-green transition">Download Syllabus</button>
+        </div>
+    </aside>
+
+    <footer class="bg-vanguard-green text-vanguard-cream py-20 rounded-t-[3rem] -mt-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-md">
+                    <a href="#" class="flex items-center gap-2 font-serif text-3xl font-bold text-white tracking-tight mb-6">
+                        <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+                    </a>
+                    <p class="text-emerald-100/60 font-light leading-relaxed">
+                        We are an elite education consultancy dedicated to placing students in the world's top-ranking institutions. Integrity, Transparency, and Excellence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Explore</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Ivy League</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Russell Group</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Medical Schools</a>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Company</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Our Story</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Careers</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-emerald-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-100/40">
+                <p>&copy; 2026 Vanguard Education. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Drawer Logic
+        function openDrawer(id) {
+            const drawer = document.getElementById('detailsDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+            
+            drawer.classList.remove('drawer-closed');
+            drawer.classList.add('drawer-open');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeDrawer() {
+            const drawer = document.getElementById('detailsDrawer');
+            const overlay = document.getElementById('drawerOverlay');
+
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-closed');
+            overlay.classList.add('opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 500);
+            document.body.style.overflow = 'auto';
+        }
+
+        // 2. Filter Logic (Visual Only)
+        function filterPrograms(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('active', 'text-vanguard-green', 'border-b-2', 'border-vanguard-gold');
+            });
+            btn.classList.add('active');
+
+            const grid = document.getElementById('programGrid');
+            grid.style.opacity = '0.5';
+            setTimeout(() => grid.style.opacity = '1', 300);
+        }
+
+        // 3. Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

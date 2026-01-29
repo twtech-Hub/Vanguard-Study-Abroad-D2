@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#FDFBF7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initiate Candidacy | Vanguard Education</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanguard: {
+                            green: '#064e3b',
+                            lightGreen: '#d1fae5',
+                            cream: '#FDFBF7',
+                            sand: '#fef3c7',
+                            gold: '#d97706',
+                            text: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .floating-nav {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Editorial Input Styling */
+        .editorial-input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #d6d3d1;
+            padding: 1rem 0;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: #1c1917;
+            transition: border-color 0.3s ease;
+        }
+        .editorial-input:focus {
+            outline: none;
+            border-bottom: 1px solid #064e3b;
+        }
+        .editorial-input::placeholder {
+            color: #a8a29e;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Success Message Animation */
+        .fade-in { animation: fadeIn 1s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="text-vanguard-text antialiased selection:bg-vanguard-green selection:text-white flex flex-col min-h-screen">
+
+    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="floating-nav rounded-full px-6 py-3 flex items-center gap-8 border border-stone-200">
+            <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-bold text-vanguard-green tracking-tight">
+                <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="index.html" class="text-vanguard-green font-semibold">Home</a>
+                <a href="journal.html" class="text-vanguard-green font-semibold">Journal</a>
+                <a href="programs.html" class="hover:text-vanguard-green transition">Programs</a>
+                <a href="locations.html" class="hover:text-vanguard-green transition">Locations</a>
+                <a href="guidance.html" class="hover:text-vanguard-green transition">Mentorship</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="connect.html" class="bg-vanguard-green text-white px-5 py-2 rounded-full text-xs font-semibold tracking-wide hover:bg-emerald-900 transition">Apply Now</a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="flex-grow pt-40 pb-20 px-4">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20">
+            
+            <div class="space-y-16">
+                <div>
+                    <span class="text-vanguard-gold font-bold text-xs uppercase tracking-[0.2em] mb-4 block">The Invitation</span>
+                    <h1 class="font-serif text-5xl md:text-6xl text-vanguard-green leading-tight mb-6">
+                        Begin the <br>
+                        <span class="italic font-light text-stone-400">Conversation.</span>
+                    </h1>
+                    <p class="text-lg text-stone-600 font-light leading-relaxed max-w-md">
+                        We accept a limited number of scholars each intake to ensure undivided attention. Tell us about your ambition, and let us determine how we can architect your future.
+                    </p>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="border-l border-vanguard-green pl-6">
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">Private Client Office</h4>
+                        <p class="text-stone-500 text-sm">15 Central Park West<br>New York, NY 10023</p>
+                    </div>
+                    <div class="border-l border-stone-300 pl-6">
+                        <h4 class="font-serif text-xl text-vanguard-green mb-2">London Liaison</h4>
+                        <p class="text-stone-500 text-sm">45 Park Lane, Mayfair<br>London W1K 1PN</p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-400">Direct Line</p>
+                    <p class="font-serif text-2xl text-vanguard-green">+1 (212) 555-0199</p>
+                    <p class="text-stone-500 text-sm italic">Mon - Fri, 09:00 - 18:00 EST</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 md:p-14 rounded-[3rem] shadow-xl shadow-stone-200/50 border border-stone-100 relative overflow-hidden">
+                <i class="fa-solid fa-feather-pointed absolute -top-10 -right-10 text-[15rem] text-stone-50 opacity-50 transform rotate-12"></i>
+                
+                <div class="relative z-10">
+                    <h3 class="font-serif text-2xl text-vanguard-green mb-8">Candidacy Assessment</h3>
+                    
+                    <form id="applicationForm" class="space-y-8" onsubmit="submitForm(event)">
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="group">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Scholar's Name</label>
+                                <input type="text" class="editorial-input" placeholder="e.g. Eleanor Rigby" required>
+                            </div>
+                            <div class="group">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Contact Email</label>
+                                <input type="email" class="editorial-input" placeholder="email@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="group">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Academic Level</label>
+                                <select class="editorial-input bg-transparent text-stone-600">
+                                    <option>Undergraduate</option>
+                                    <option>Postgraduate (Masters)</option>
+                                    <option>PhD / Research</option>
+                                </select>
+                            </div>
+                            <div class="group">
+                                <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Target Intake</label>
+                                <select class="editorial-input bg-transparent text-stone-600">
+                                    <option>Fall 2026</option>
+                                    <option>Spring 2027</option>
+                                    <option>Fall 2027</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Intended Discipline</label>
+                            <input type="text" class="editorial-input" placeholder="e.g. Artificial Intelligence, Law, Architecture...">
+                        </div>
+
+                        <div class="group">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-stone-400 mb-1">Your Narrative</label>
+                            <textarea class="editorial-input resize-none" rows="3" placeholder="Briefly describe your academic ambitions..."></textarea>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="submit" class="w-full bg-vanguard-green text-white font-serif italic text-lg py-4 rounded-full hover:bg-emerald-900 transition duration-500 shadow-lg shadow-emerald-900/20 flex items-center justify-center gap-3">
+                                Submit for Review <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div id="successMessage" class="hidden text-center py-20 fade-in">
+                        <div class="w-16 h-16 bg-vanguard-lightGreen text-vanguard-green rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="font-serif text-3xl text-vanguard-green mb-2">Received.</h3>
+                        <p class="text-stone-500 font-light">A strategist will review your profile and contact you within 24 hours.</p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-vanguard-green text-vanguard-cream py-20 rounded-t-[3rem] mt-auto">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-md">
+                    <h2 class="font-serif text-4xl mb-6">Vanguard.</h2>
+                    <p class="text-emerald-100/60 font-light leading-relaxed">
+                        We are an elite education consultancy dedicated to placing students in the world's top-ranking institutions. Integrity, Transparency, and Excellence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Explore</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Ivy League</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Russell Group</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Medical Schools</a>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Company</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Our Story</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Careers</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-emerald-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-100/40">
+                <p>&copy; 2026 Vanguard Education. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            const form = document.getElementById('applicationForm');
+            const success = document.getElementById('successMessage');
+            const btn = form.querySelector('button');
+
+            // Simulate loading
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin"></i> Processing...';
+            
+            setTimeout(() => {
+                form.classList.add('hidden');
+                success.classList.remove('hidden');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

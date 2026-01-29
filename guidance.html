@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#FDFBF7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentorship & Guidance | Vanguard Education</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanguard: {
+                            green: '#064e3b',
+                            lightGreen: '#d1fae5',
+                            cream: '#FDFBF7',
+                            sand: '#fef3c7',
+                            gold: '#d97706',
+                            text: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .floating-nav {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Accordion */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] summary ~ * { animation: sweep .5s ease-in-out; }
+        @keyframes sweep { 0% { opacity: 0; margin-top: -10px; } 100% { opacity: 1; margin-top: 0px; } }
+
+        /* Profile Image */
+        .strategist-img { filter: grayscale(100%); transition: all 0.5s ease; }
+        .group:hover .strategist-img { filter: grayscale(0%); transform: scale(1.05); }
+    </style>
+</head>
+<body class="text-vanguard-text antialiased selection:bg-vanguard-green selection:text-white">
+
+    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="floating-nav rounded-full px-6 py-3 flex items-center gap-8 border border-stone-200/50">
+            <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-bold text-vanguard-green tracking-tight">
+                <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="index.html" class="text-vanguard-green font-semibold">Home</a>
+                <a href="journal.html" class="text-vanguard-green font-semibold">Journal</a>
+                <a href="programs.html" class="hover:text-vanguard-green transition">Programs</a>
+                <a href="locations.html" class="hover:text-vanguard-green transition">Locations</a>
+                <a href="guidance.html" class="text-vanguard-green font-semibold">Mentorship</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="connect.html" class="bg-vanguard-green text-white px-5 py-2 rounded-full text-xs font-semibold tracking-wide hover:bg-emerald-900 transition shadow-lg shadow-emerald-900/10">Apply Now</a>
+            </div>
+        </nav>
+    </div>
+
+    <header class="pt-40 pb-24 px-4 max-w-5xl mx-auto text-center reveal active">
+        <span class="text-vanguard-gold font-bold text-xs uppercase tracking-[0.2em] mb-4 block">The Vanguard Method</span>
+        <h1 class="font-serif text-5xl md:text-7xl text-vanguard-green leading-tight mb-8">
+            Admissions is not a form. <br>
+            <span class="italic font-light text-stone-400">It is a Narrative.</span>
+        </h1>
+        <p class="text-xl text-stone-600 font-light max-w-2xl mx-auto leading-relaxed">
+            Top universities do not just accept grades; they accept people. We help you articulate your story, turning your application into a compelling argument for your potential.
+        </p>
+    </header>
+
+    <section class="py-20 px-4 bg-white border-y border-stone-100">
+        <div class="max-w-4xl mx-auto">
+            <details class="group border-b border-stone-200 py-8 cursor-pointer reveal active delay-100" open>
+                <summary class="flex justify-between items-center">
+                    <div class="flex items-center gap-6">
+                        <span class="font-serif text-4xl text-stone-200 group-open:text-vanguard-gold transition duration-300">01</span>
+                        <h3 class="font-serif text-3xl text-vanguard-green">Discovery & Strategy</h3>
+                    </div>
+                    <span class="text-stone-400 group-open:rotate-180 transition duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="pl-16 mt-6 grid md:grid-cols-2 gap-8">
+                    <p class="text-stone-500 leading-relaxed">We begin with a deep dive into your academic history, extracurriculars, and career aspirations. We use psychometric profiling to identify your unique strengths.</p>
+                    <ul class="space-y-3 text-sm font-medium text-stone-700">
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Psychometric Profiling</li>
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Gap Year Planning</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="group border-b border-stone-200 py-8 cursor-pointer reveal active delay-200">
+                <summary class="flex justify-between items-center">
+                    <div class="flex items-center gap-6">
+                        <span class="font-serif text-4xl text-stone-200 group-open:text-vanguard-gold transition duration-300">02</span>
+                        <h3 class="font-serif text-3xl text-vanguard-green">Narrative Architecture</h3>
+                    </div>
+                    <span class="text-stone-400 group-open:rotate-180 transition duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="pl-16 mt-6 grid md:grid-cols-2 gap-8">
+                    <p class="text-stone-500 leading-relaxed">The essay is the soul of your application. Our editors work with you to brainstorm, structure, and refine your Statement of Purpose.</p>
+                    <ul class="space-y-3 text-sm font-medium text-stone-700">
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> SOP Brainstorming</li>
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Editorial Review</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="group border-b border-stone-200 py-8 cursor-pointer reveal active delay-300">
+                <summary class="flex justify-between items-center">
+                    <div class="flex items-center gap-6">
+                        <span class="font-serif text-4xl text-stone-200 group-open:text-vanguard-gold transition duration-300">03</span>
+                        <h3 class="font-serif text-3xl text-vanguard-green">Technical Execution</h3>
+                    </div>
+                    <span class="text-stone-400 group-open:rotate-180 transition duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="pl-16 mt-6 grid md:grid-cols-2 gap-8">
+                    <p class="text-stone-500 leading-relaxed">We handle the bureaucracy so you can focus on the academics. Ensuring every document meets the specific requirements of the university.</p>
+                    <ul class="space-y-3 text-sm font-medium text-stone-700">
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Application Management</li>
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Scholarship Negotiation</li>
+                    </ul>
+                </div>
+            </details>
+            <details class="group border-b border-stone-200 py-8 cursor-pointer reveal active delay-400">
+                <summary class="flex justify-between items-center">
+                    <div class="flex items-center gap-6">
+                        <span class="font-serif text-4xl text-stone-200 group-open:text-vanguard-gold transition duration-300">04</span>
+                        <h3 class="font-serif text-3xl text-vanguard-green">Transition & Access</h3>
+                    </div>
+                    <span class="text-stone-400 group-open:rotate-180 transition duration-300"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <div class="pl-16 mt-6 grid md:grid-cols-2 gap-8">
+                    <p class="text-stone-500 leading-relaxed">Acceptance is just the beginning. We guide you through the visa process with a 99% success rate and help you settle into your new life.</p>
+                    <ul class="space-y-3 text-sm font-medium text-stone-700">
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Visa Filing Strategy</li>
+                        <li class="flex items-center gap-3"><i class="fa-regular fa-circle-check text-vanguard-green"></i> Accommodation Concierge</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <section class="py-24 bg-vanguard-green text-vanguard-cream">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <span class="text-vanguard-gold text-xs uppercase tracking-[0.2em] mb-4 block">Beyond Admissions</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-white">The Private Office</h2>
+                <p class="text-emerald-200/60 font-light mt-4 max-w-xl mx-auto">Exclusive services for scholars aiming for the top 1% of institutions.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-emerald-900/50 p-8 rounded-3xl border border-emerald-800 hover:border-vanguard-gold transition duration-500 reveal delay-100">
+                    <i class="fa-solid fa-flask text-3xl text-vanguard-gold mb-6"></i>
+                    <h3 class="font-serif text-2xl text-white mb-2">Research Placements</h3>
+                    <p class="text-emerald-200/70 text-sm leading-relaxed">
+                        We connect STEM applicants with remote research internships to bolster their profile before application.
+                    </p>
+                </div>
+                <div class="bg-emerald-900/50 p-8 rounded-3xl border border-emerald-800 hover:border-vanguard-gold transition duration-500 reveal delay-200">
+                    <i class="fa-solid fa-users-viewfinder text-3xl text-vanguard-gold mb-6"></i>
+                    <h3 class="font-serif text-2xl text-white mb-2">Alumni Mixers</h3>
+                    <p class="text-emerald-200/70 text-sm leading-relaxed">
+                        Access to private dinners and Zoom roundtables with current students at Harvard, LSE, and Oxford.
+                    </p>
+                </div>
+                <div class="bg-emerald-900/50 p-8 rounded-3xl border border-emerald-800 hover:border-vanguard-gold transition duration-500 reveal delay-300">
+                    <i class="fa-solid fa-signature text-3xl text-vanguard-gold mb-6"></i>
+                    <h3 class="font-serif text-2xl text-white mb-2">Portfolio Review</h3>
+                    <p class="text-emerald-200/70 text-sm leading-relaxed">
+                        For Architecture and Arts students, a critique session with professors from leading design schools.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal">
+                <div class="absolute -top-6 -left-6 bg-vanguard-sand w-full h-full rounded-[2rem] -z-10"></div>
+                <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?q=80&w=1000" class="rounded-[2rem] shadow-xl grayscale hover:grayscale-0 transition duration-700 w-full h-[600px] object-cover">
+                <div class="absolute bottom-10 left-10 bg-white p-6 rounded-xl shadow-lg max-w-xs">
+                    <p class="font-serif text-2xl text-vanguard-green">Aisha K.</p>
+                    <p class="text-xs text-stone-400 uppercase tracking-widest">Accepted: Columbia University</p>
+                </div>
+            </div>
+            
+            <div class="reveal delay-200">
+                <span class="text-vanguard-gold font-script text-3xl mb-4 block">Case Study</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-vanguard-green leading-tight mb-8">
+                    Redefining the <br> "Average" Applicant.
+                </h2>
+                
+                <div class="space-y-8">
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm uppercase tracking-wider mb-2">The Challenge</h4>
+                        <p class="text-stone-500 font-light leading-relaxed">
+                            Aisha had a 3.4 GPA—good, but not "Ivy League" standard. Her extracurriculars were scattered, and her initial essay focused vaguely on "helping people."
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-stone-800 text-sm uppercase tracking-wider mb-2">The Vanguard Strategy</h4>
+                        <p class="text-stone-500 font-light leading-relaxed">
+                            We pivoted her narrative from general charity to "Sustainable Economics." We helped her launch a micro-finance blog (Social Proof) and structured her essay around a specific economic theory she admired.
+                        </p>
+                    </div>
+                    <div class="border-l-4 border-vanguard-gold pl-6 py-2 bg-stone-50">
+                        <p class="font-serif text-xl text-vanguard-green italic">"Vanguard didn't change who I was. They changed how the world saw me."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-t border-stone-100">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="font-serif text-4xl text-vanguard-green mb-16">The 12-Month Arc</h2>
+            
+            <div class="relative">
+                <div class="absolute left-1/2 -translate-x-1/2 h-full w-px bg-stone-200"></div>
+
+                <div class="relative z-10 mb-16">
+                    <div class="w-16 h-16 bg-white border-2 border-vanguard-green text-vanguard-green rounded-full flex items-center justify-center text-xl font-serif mx-auto shadow-lg mb-4">01</div>
+                    <h3 class="font-serif text-xl text-vanguard-green">The Audit</h3>
+                    <p class="text-stone-500 text-sm">Month 1-2: Profile analysis & Gap filling.</p>
+                </div>
+
+                <div class="relative z-10 mb-16">
+                    <div class="w-16 h-16 bg-white border-2 border-vanguard-gold text-vanguard-gold rounded-full flex items-center justify-center text-xl font-serif mx-auto shadow-lg mb-4">02</div>
+                    <h3 class="font-serif text-xl text-vanguard-green">The Narrative</h3>
+                    <p class="text-stone-500 text-sm">Month 3-5: Essay drafting & Editorial review.</p>
+                </div>
+
+                <div class="relative z-10 mb-16">
+                    <div class="w-16 h-16 bg-vanguard-green text-white rounded-full flex items-center justify-center text-xl font-serif mx-auto shadow-lg mb-4">03</div>
+                    <h3 class="font-serif text-xl text-vanguard-green">The Application</h3>
+                    <p class="text-stone-500 text-sm">Month 6-8: Submission & Interview Prep.</p>
+                </div>
+
+                <div class="relative z-10">
+                    <div class="w-16 h-16 bg-vanguard-text text-white rounded-full flex items-center justify-center text-xl font-serif mx-auto shadow-lg mb-4">04</div>
+                    <h3 class="font-serif text-xl text-vanguard-green">The Ascent</h3>
+                    <p class="text-stone-500 text-sm">Month 9-12: Visa, Housing, & Departure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 max-w-7xl mx-auto bg-vanguard-cream border-t border-stone-200">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div class="max-w-xl">
+                <h2 class="font-serif text-4xl text-vanguard-green mb-4">Meet The Strategists</h2>
+                <p class="text-stone-500 font-light">
+                    Our mentors are alumni of the institutions you aspire to join.
+                </p>
+            </div>
+            <a href="connect.html" class="text-vanguard-gold font-bold uppercase text-xs tracking-widest hover:underline decoration-1 underline-offset-4">Book a Consultation</a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-[2rem] mb-6 relative">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800" class="strategist-img w-full h-[450px] object-cover">
+                    <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition duration-500 translate-y-4 group-hover:translate-y-0">
+                        <p class="text-xs font-bold text-vanguard-green uppercase">Specialty</p>
+                        <p class="text-sm text-stone-600">Ivy League & MBA</p>
+                    </div>
+                </div>
+                <h3 class="font-serif text-2xl text-vanguard-green">Sarah Jenkins</h3>
+                <p class="text-vanguard-gold text-sm italic font-serif">Alumna, Columbia University</p>
+            </div>
+            <div class="group cursor-pointer md:mt-12">
+                <div class="overflow-hidden rounded-[2rem] mb-6 relative">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800" class="strategist-img w-full h-[450px] object-cover">
+                    <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition duration-500 translate-y-4 group-hover:translate-y-0">
+                        <p class="text-xs font-bold text-vanguard-green uppercase">Specialty</p>
+                        <p class="text-sm text-stone-600">UK Russell Group & Law</p>
+                    </div>
+                </div>
+                <h3 class="font-serif text-2xl text-vanguard-green">James Carter</h3>
+                <p class="text-vanguard-gold text-sm italic font-serif">Alumnus, Oxford University</p>
+            </div>
+            <div class="group cursor-pointer">
+                <div class="overflow-hidden rounded-[2rem] mb-6 relative">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800" class="strategist-img w-full h-[450px] object-cover">
+                    <div class="absolute bottom-6 left-6 bg-white/90 backdrop-blur px-4 py-2 rounded-lg opacity-0 group-hover:opacity-100 transition duration-500 translate-y-4 group-hover:translate-y-0">
+                        <p class="text-xs font-bold text-vanguard-green uppercase">Specialty</p>
+                        <p class="text-sm text-stone-600">STEM & Research</p>
+                    </div>
+                </div>
+                <h3 class="font-serif text-2xl text-vanguard-green">Dr. Anita Roy</h3>
+                <p class="text-vanguard-gold text-sm italic font-serif">PhD, Imperial College London</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-vanguard-green text-vanguard-cream py-20 rounded-t-[3rem]">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-md">
+                    <h2 class="font-serif text-4xl mb-6">Vanguard.</h2>
+                    <p class="text-emerald-100/60 font-light leading-relaxed">
+                        We are an elite education consultancy dedicated to placing students in the world's top-ranking institutions. Integrity, Transparency, and Excellence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Explore</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Ivy League</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Russell Group</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Medical Schools</a>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Company</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Our Story</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Careers</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-emerald-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-100/40">
+                <p>&copy; 2026 Vanguard Education. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

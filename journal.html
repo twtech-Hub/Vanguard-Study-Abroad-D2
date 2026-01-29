@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#FDFBF7]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Review | Vanguard Education</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vanguard: {
+                            green: '#064e3b',
+                            lightGreen: '#d1fae5',
+                            cream: '#FDFBF7',
+                            sand: '#fef3c7',
+                            gold: '#d97706',
+                            text: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .floating-nav {
+            backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+        
+        /* Article Card Hover */
+        .article-card { transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); }
+        .article-card:hover { transform: translateY(-5px); }
+        .article-card:hover h3 { color: #d97706; }
+        
+        /* Image Zoom */
+        .img-container { overflow: hidden; }
+        .img-zoom { transition: transform 0.7s ease; }
+        .group:hover .img-zoom { transform: scale(1.05); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="text-vanguard-text antialiased selection:bg-vanguard-green selection:text-white">
+
+    <div class="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+        <nav class="floating-nav rounded-full px-6 py-3 flex items-center gap-8 border border-stone-200">
+            <a href="index.html" class="flex items-center gap-2 font-serif text-xl font-bold text-vanguard-green tracking-tight">
+                <i class="fa-solid fa-feather-pointed text-vanguard-gold"></i> Vanguard.
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+                <a href="index.html" class="text-vanguard-green font-semibold">Home</a>
+                <a href="journal.html" class="text-vanguard-green font-semibold">Journal</a>
+                <a href="programs.html" class="hover:text-vanguard-green transition">Programs</a>
+                <a href="locations.html" class="hover:text-vanguard-green transition">Locations</a>
+                <a href="guidance.html" class="hover:text-vanguard-green transition">Mentorship</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="connect.html" class="bg-vanguard-green text-white px-5 py-2 rounded-full text-xs font-semibold tracking-wide hover:bg-emerald-900 transition">Apply Now</a>
+            </div>
+        </nav>
+    </div>
+
+    <header class="pt-40 pb-16 px-4 max-w-7xl mx-auto text-center border-b border-stone-200">
+        <p class="text-vanguard-gold font-bold text-xs uppercase tracking-[0.3em] mb-4">Intellectual Capital</p>
+        <h1 class="font-serif text-6xl md:text-8xl text-vanguard-green mb-6 tracking-tight">The Vanguard Review.</h1>
+        <p class="text-stone-500 font-light max-w-2xl mx-auto text-lg">
+            A curated collection of insights on global education, career strategy, and policy shifts. Written by strategists, for scholars.
+        </p>
+        
+        <div class="flex justify-center gap-6 mt-10 text-sm font-bold text-stone-400 uppercase tracking-widest">
+            <a href="#" class="text-vanguard-green border-b-2 border-vanguard-green pb-1">All Stories</a>
+            <a href="#" class="hover:text-vanguard-green transition pb-1">Admissions Strategy</a>
+            <a href="#" class="hover:text-vanguard-green transition pb-1">Policy & Visa</a>
+            <a href="#" class="hover:text-vanguard-green transition pb-1">Alumni Voices</a>
+        </div>
+    </header>
+
+    <section class="py-16 px-4 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-12 gap-12 items-center group cursor-pointer">
+            <div class="md:col-span-8 relative rounded-[2rem] overflow-hidden shadow-2xl img-container h-[500px]">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2000" class="img-zoom w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div class="absolute bottom-8 left-8 text-white">
+                    <span class="bg-vanguard-gold text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Cover Story</span>
+                    <p class="text-sm font-serif italic opacity-90">By Sarah Jenkins • 6 Min Read</p>
+                </div>
+            </div>
+            
+            <div class="md:col-span-4 space-y-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-vanguard-green leading-tight group-hover:text-vanguard-gold transition duration-300">
+                    The Myth of the "Perfect" Applicant.
+                </h2>
+                <p class="text-stone-600 font-light leading-relaxed">
+                    Ivy League admissions officers aren't looking for well-rounded students; they are looking for a well-rounded class. Why being a "specialist" is your ticket in.
+                </p>
+                <div class="pt-4 flex items-center gap-2 text-sm font-bold text-vanguard-green uppercase tracking-widest">
+                    Read Article <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-4 max-w-7xl mx-auto bg-white">
+        <div class="grid md:grid-cols-3 gap-x-8 gap-y-16">
+            
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Policy</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 24, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">UK Visa Update: What the "Graduate Route" Review Means for You.</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        The Home Office has released new guidelines for post-study work visas. Here is a breakdown of the changes and how to protect your eligibility.
+                    </p>
+                </div>
+            </article>
+
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Strategy</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 20, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">The ROI of an MBA: Is It Still Worth It in 2026?</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        With rising tuition costs, we analyze the salary jumps for graduates from Tier 1 vs. Tier 2 business schools. The data might surprise you.
+                    </p>
+                </div>
+            </article>
+
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Alumni</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 15, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">From Mumbai to Manhattan: An Architect's Journey.</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        Vanguard alumnus Rahul Mehta shares how he leveraged his Parsons portfolio to land a job at Zaha Hadid Architects within 3 months of graduating.
+                    </p>
+                </div>
+            </article>
+
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Lifestyle</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 10, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">Surviving Winter in Canada: A Student's Guide.</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        It's not just about the coat. Practical tips on mental health, socializing, and staying active when the temperature drops below zero.
+                    </p>
+                </div>
+            </article>
+
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1555436169-20e93ea9a7ff?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Admissions</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 05, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">Decoding the "Statement of Purpose".</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        Stop starting with "I have always wanted to...". Our Head Editor breaks down the anatomy of a winning opening paragraph.
+                    </p>
+                </div>
+            </article>
+
+            <article class="article-card group cursor-pointer">
+                <div class="img-container rounded-2xl overflow-hidden h-64 mb-6">
+                    <img src="https://images.unsplash.com/photo-1559523161-0fc0d8b38a7a?q=80&w=800" class="img-zoom w-full h-full object-cover">
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="text-vanguard-gold font-bold uppercase tracking-wider">Scholarships</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-400">Oct 01, 2025</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-vanguard-text leading-snug transition-colors">Germany's DAAD Scholarship: Applications Open.</h3>
+                    <p class="text-stone-500 font-light text-sm line-clamp-3">
+                        A fully funded opportunity for Masters and PhD students. Here is the checklist of documents you need to prepare before the deadline.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="mt-20 text-center">
+            <button class="bg-white border border-stone-200 text-stone-500 font-serif italic px-8 py-3 rounded-full hover:border-vanguard-green hover:text-vanguard-green transition">Load Earlier Stories</button>
+        </div>
+    </section>
+
+    <section class="py-24 bg-vanguard-cream border-t border-stone-200">
+        <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-20">
+            <div>
+                <span class="text-vanguard-green font-bold text-xs uppercase tracking-[0.2em] mb-6 block border-b border-vanguard-green pb-2 w-fit">From The Archives</span>
+                <div class="space-y-8">
+                    <a href="#" class="block group">
+                        <h4 class="font-serif text-2xl text-stone-800 group-hover:text-vanguard-gold transition">How to explain a "Study Gap" without apologizing.</h4>
+                        <p class="text-xs text-stone-400 mt-2 uppercase tracking-wider">Strategy • 2024</p>
+                    </a>
+                    <a href="#" class="block group">
+                        <h4 class="font-serif text-2xl text-stone-800 group-hover:text-vanguard-gold transition">The hidden costs of studying in London vs. Manchester.</h4>
+                        <p class="text-xs text-stone-400 mt-2 uppercase tracking-wider">Finance • 2024</p>
+                    </a>
+                    <a href="#" class="block group">
+                        <h4 class="font-serif text-2xl text-stone-800 group-hover:text-vanguard-gold transition">Why "Rankings" matter less than "Modules".</h4>
+                        <p class="text-xs text-stone-400 mt-2 uppercase tracking-wider">Admissions • 2024</p>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="bg-vanguard-green p-12 rounded-[2rem] text-center text-white relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 text-[10rem] opacity-5 rotate-12 font-serif">V</div>
+                <h3 class="font-serif text-3xl mb-4 relative z-10">Intellectual Capital. Delivered.</h3>
+                <p class="text-emerald-200/80 font-light mb-8 text-sm relative z-10">
+                    Join 15,000+ subscribers. Weekly insights on global education trends and scholarship alerts.
+                </p>
+                <form class="relative z-10 space-y-4">
+                    <input type="email" placeholder="Your email address" class="w-full bg-emerald-900/50 border border-emerald-700 rounded-full py-3 px-6 text-white placeholder-emerald-500 focus:outline-none focus:border-vanguard-gold transition">
+                    <button class="w-full bg-vanguard-gold text-white font-bold text-xs uppercase tracking-widest py-3 rounded-full hover:bg-white hover:text-vanguard-green transition">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-vanguard-green text-vanguard-cream py-20 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
+                <div class="max-w-md">
+                    <h2 class="font-serif text-4xl mb-6">Vanguard.</h2>
+                    <p class="text-emerald-100/60 font-light leading-relaxed">
+                        We are an elite education consultancy dedicated to placing students in the world's top-ranking institutions. Integrity, Transparency, and Excellence.
+                    </p>
+                </div>
+                <div class="grid grid-cols-2 gap-12 text-sm">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Explore</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Ivy League</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Russell Group</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Medical Schools</a>
+                    </div>
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-vanguard-gold uppercase tracking-widest text-xs">Company</h4>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Our Story</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Careers</a>
+                        <a href="#" class="block hover:text-white hover:translate-x-1 transition text-emerald-100/70">Contact</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-emerald-800 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-emerald-100/40">
+                <p>&copy; 2026 Vanguard Education. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Instagram</a>
+                    <a href="#" class="hover:text-white">LinkedIn</a>
+                    <a href="#" class="hover:text-white">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reveal Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
